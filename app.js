@@ -121,9 +121,25 @@
       })
       .then(function (data) {
         if (data && data.ok && Array.isArray(data.quilts)) {
-          state.quilts = normalizeQuilts(data.quilts);
+          var liveQuilts = normalizeQuilts(data.quilts);
           state.liveMode = true;
-          return;
+          return fetch('./quilts.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (snap) {
+              if (snap && Array.isArray(snap.quilts)) {
+                var bySlug = {};
+                normalizeQuilts(snap.quilts).forEach(function (sq) { bySlug[sq.slug] = sq; });
+                liveQuilts.forEach(function (lq) {
+                  if (!lq.extra_photo && bySlug[lq.slug] && bySlug[lq.slug].extra_photo) {
+                    lq.extra_photo = bySlug[lq.slug].extra_photo;
+                  }
+                });
+              }
+              state.quilts = liveQuilts;
+            })
+            .catch(function () {
+              state.quilts = liveQuilts;
+            });
         }
         throw new Error('Fallback to local snapshot');
       })
