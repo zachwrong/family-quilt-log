@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Quilt Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <rect x="2" y="2" width="9" height="9" rx="1" fill="#8B4A32" />
+            <rect x="13" y="2" width="9" height="9" rx="1" fill="#D9C3AD" />
+            <rect x="2" y="13" width="9" height="9" rx="1" fill="#4F6D5A" />
+            <rect x="13" y="13" width="9" height="9" rx="1" fill="#8B4A32" />
+            <polygon points="12,5 15,12 12,19 9,12" fill="#FAF6F0" />
+          </svg>
+        </span>
+        <span class="brand-title">Family Quilt Log</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#/" class="nav-link" data-nav="list">All Quilts</a>
+        <a href="#/add" class="nav-link nav-link-primary" data-nav="add">+ Add Quilt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container main-content" aria-live="polite">
+    <div class="loading-state">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading quilt archive…</p>
+    </div>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo zoom">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script src="./config.js"></script>
+  <script src="./patterns.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
