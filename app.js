@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  var API_ENDPOINT = (window.QUILT_API_URL && window.QUILT_API_URL.trim()) || '/api';
+  var API_ENDPOINT = window.location.hostname.indexOf('.pages.dev') !== -1
+    ? '/api'
+    : ((window.QUILT_API_URL && window.QUILT_API_URL.trim()) || '/api');
   var state = {
     quilts: [],
     liveMode: false,
