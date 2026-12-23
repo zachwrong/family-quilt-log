@@ -69,7 +69,8 @@
         notes: String(q.notes || '').trim(),
         front_photo: driveToThumb(q.front_photo_url || q.front_photo),
         back_photo: driveToThumb(q.back_photo_url || q.back_photo),
-        label_photo: driveToThumb(q.label_photo_url || q.label_photo)
+        label_photo: driveToThumb(q.label_photo_url || q.label_photo),
+        extra_photo: driveToThumb(q.extra_photo_url || q.extra_photo)
       };
     });
   }
@@ -290,7 +291,8 @@
     var photoSlots = [
       { key: 'front', label: 'Front Photo', existing: q.front_photo || '' },
       { key: 'back', label: 'Back Photo', existing: q.back_photo || '' },
-      { key: 'label', label: 'Label Photo', existing: q.label_photo || '' }
+      { key: 'label', label: 'Label Photo', existing: q.label_photo || '' },
+      { key: 'extra', label: 'Inspiration / Extra', existing: q.extra_photo || '' }
     ];
 
     var uploadsHtml = photoSlots.map(function (slot) {
@@ -364,10 +366,10 @@
   }
 
   function wireQuiltForm(opts) {
-    var pendingPhotos = { front: null, back: null, label: null };
-    var removedPhotos = { front: false, back: false, label: false };
+    var pendingPhotos = { front: null, back: null, label: null, extra: null };
+    var removedPhotos = { front: false, back: false, label: false, extra: false };
 
-    ['front', 'back', 'label'].forEach(function (key) {
+    ['front', 'back', 'label', 'extra'].forEach(function (key) {
       var input = document.getElementById('file_' + key);
       var preview = document.getElementById('preview_' + key);
       var clearBtn = document.getElementById('clear_' + key);
@@ -431,9 +433,11 @@
         front_photo: pendingPhotos.front,
         back_photo: pendingPhotos.back,
         label_photo: pendingPhotos.label,
+        extra_photo: pendingPhotos.extra,
         remove_front_photo: removedPhotos.front,
         remove_back_photo: removedPhotos.back,
         remove_label_photo: removedPhotos.label,
+        remove_extra_photo: removedPhotos.extra,
         website: document.getElementById('f_website').value,
         human_check: {
           a: state.humanCheck.a,
@@ -510,6 +514,7 @@
     if (quilt.front_photo) photos.push({ key: 'front', label: 'Front', url: quilt.front_photo });
     if (quilt.back_photo) photos.push({ key: 'back', label: 'Back', url: quilt.back_photo });
     if (quilt.label_photo) photos.push({ key: 'label', label: 'Label', url: quilt.label_photo });
+    if (quilt.extra_photo) photos.push({ key: 'extra', label: 'Inspiration', url: quilt.extra_photo });
 
     var activePhoto = photos.filter(function (p) { return p.key === state.activePhotoTab; })[0] || photos[0] || null;
     if (activePhoto) state.activePhotoTab = activePhoto.key;
