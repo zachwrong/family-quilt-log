@@ -212,14 +212,9 @@
     });
 
     var cardsHtml = filtered.map(function (quilt) {
-      var analysis = window.QuiltPatterns.analyzePattern(quilt);
       var mediaHtml = quilt.front_photo
         ? '<img src="' + esc(quilt.front_photo) + '" alt="' + esc(quilt.quilt_design) + '" loading="lazy" />'
-        : '<div class="card-placeholder">' + analysis.svgBlock + '</div>';
-
-      var swatches = analysis.palette.map(function (sw) {
-        return '<span class="swatch-dot" style="background:' + esc(sw.hex) + '" title="' + esc(sw.name) + '"></span>';
-      }).join('');
+        : '<div class="card-placeholder"><span>No photo yet</span></div>';
 
       var metaRows = '';
       if (quilt.made_by) {
@@ -229,6 +224,9 @@
         metaRows += '<div class="card-meta-row"><span class="card-meta-label">Held by</span><span class="card-meta-val">' + esc(quilt.currently_held_by) + '</span></div>';
       } else if (quilt.made_for) {
         metaRows += '<div class="card-meta-row"><span class="card-meta-label">For</span><span class="card-meta-val">' + esc(quilt.made_for) + '</span></div>';
+      }
+      if (quilt.color) {
+        metaRows += '<div class="card-meta-row"><span class="card-meta-label">Color</span><span class="card-meta-val">' + esc(quilt.color) + '</span></div>';
       }
 
       return (
@@ -240,7 +238,6 @@
           '<div class="card-body">' +
             '<h2 class="card-title">' + esc(quilt.quilt_design) + '</h2>' +
             '<div class="card-meta">' + metaRows + '</div>' +
-            '<div class="card-swatches">' + swatches + '</div>' +
           '</div>' +
         '</a>'
       );
@@ -509,7 +506,6 @@
       return;
     }
 
-    var analysis = window.QuiltPatterns.analyzePattern(quilt);
     var photos = [];
     if (quilt.front_photo) photos.push({ key: 'front', label: 'Front', url: quilt.front_photo });
     if (quilt.back_photo) photos.push({ key: 'back', label: 'Back', url: quilt.back_photo });
@@ -520,7 +516,7 @@
 
     var mainMediaHtml = activePhoto
       ? '<img src="' + esc(activePhoto.url) + '" alt="' + esc(quilt.quilt_design + ' — ' + activePhoto.label) + '" id="mainPhotoImg" />'
-      : '<div class="gallery-empty"><div style="width:96px;height:96px">' + analysis.svgBlock + '</div><span>No photos uploaded yet</span></div>';
+      : '<div class="gallery-empty"><span>No photos uploaded yet</span></div>';
 
     var tabsHtml = photos.length > 1
       ? '<div class="gallery-tabs">' + photos.map(function (p) {
@@ -546,15 +542,6 @@
       return '<div class="meta-item"><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>';
     }).join('');
 
-    var paletteHtml = analysis.palette.map(function (sw) {
-      return (
-        '<span class="palette-chip">' +
-          '<span class="palette-chip-swatch" style="background:' + esc(sw.hex) + '"></span>' +
-          esc(sw.name) +
-        '</span>'
-      );
-    }).join('');
-
     appEl.innerHTML =
       '<div class="detail-topbar">' +
         '<a href="#/" class="back-link">&larr; All Quilts</a>' +
@@ -572,35 +559,7 @@
             ? '<div class="notes-block"><h3>Notes</h3><p>' + esc(quilt.notes) + '</p></div>'
             : '') +
         '</section>' +
-      '</div>' +
-      '<section class="pattern-section" aria-label="Pattern breakdown">' +
-        '<div class="pattern-header">' +
-          '<h2 class="pattern-heading">Pattern Breakdown</h2>' +
-          '<div class="pattern-tag-row">' +
-            '<span class="pattern-tag">' + esc(analysis.family) + '</span>' +
-            '<span class="pattern-tag">' + esc(analysis.structure) + '</span>' +
-            '<span class="pattern-tag">' + esc(analysis.grid) + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="pattern-visuals">' +
-          '<div class="pattern-card">' +
-            '<span class="pattern-card-label">Single Block</span>' +
-            '<div class="pattern-svg-wrap">' + analysis.svgBlock + '</div>' +
-          '</div>' +
-          '<div class="pattern-card">' +
-            '<span class="pattern-card-label">Unit Structure</span>' +
-            '<div class="pattern-svg-wrap">' + analysis.svgAnatomy + '</div>' +
-          '</div>' +
-          '<div class="pattern-card">' +
-            '<span class="pattern-card-label">2&times;2 Repeat</span>' +
-            '<div class="pattern-svg-wrap">' + analysis.svgRepeat + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="palette-bar">' +
-          '<span class="palette-label">Palette</span>' +
-          paletteHtml +
-        '</div>' +
-      '</section>';
+      '</div>';
 
     document.getElementById('editQuiltBtn').addEventListener('click', function () {
       state.editMode = true;
